@@ -6,6 +6,7 @@ import mx.com.mesaregia.seguridad.api.request.UsuarioCreateRequest;
 import mx.com.mesaregia.seguridad.application.service.UsuarioService;
 import mx.com.mesaregia.seguridad.security.SecurityConfig;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(UsuarioController.class)
+@TestPropertySource(properties = "MR_AUTH_JWT_SECRET=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")
 @Import(SecurityConfig.class)
 class UsuarioControllerTest {
 

@@ -32,7 +32,7 @@
         if(topbar){ topbar.classList.remove('auth-only'); topbar.removeAttribute('aria-hidden'); renderTopbar(topbar, session); }
         if(sidebar){ sidebar.classList.remove('auth-only'); sidebar.removeAttribute('aria-hidden'); renderSidebar(sidebar, session); }
         location.hash = '#/dashboard';
-      }catch(err){ alert('Error autenticando') }
+      }catch(err){ alert(err.message || 'Error autenticando') }
     });
   </script>
 </section>

@@ -23,6 +23,9 @@ public class Usuario {
   private Rol rol;
   @Column(nullable = false)
   private boolean activo = true;
+  // Nunca devolver este campo en DTO ni exponerlo en los logs.
+  @Column(name = "password_hash", length = 100)
+  private String passwordHash;
   @Column(name = "ultimo_acceso_en")
   private LocalDateTime ultimoAccesoEn;
   @Column(name = "creado_en", nullable = false, insertable = false, updatable = false)
