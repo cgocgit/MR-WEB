@@ -227,8 +227,6 @@ function createTable(
   [
     'Nombres',
     'Apellidos',
-    'Contacto',
-    'Evento',
     'Estado',
     'Acciones'
   ].forEach(label => {
@@ -268,31 +266,6 @@ function createTable(
       row.appendChild(
         createCell(
           registro.apellidos
-        )
-      );
-
-      const contacto =
-        getContactoPrincipal(
-          registro
-        );
-
-      const contactoText =
-        contacto
-          ? `${getTipoContactoLabel(
-              contacto.tipoMedioContacto
-            )}: ${contacto.medioContacto}`
-          : 'Sin contacto';
-
-      row.appendChild(
-        createCell(
-          contactoText
-        )
-      );
-
-      row.appendChild(
-        createCell(
-          registro.evento ||
-          'No registrado'
         )
       );
 
@@ -777,6 +750,11 @@ export async function init() {
       toolbar.hidden =
         true;
     }
+  }
+
+  // CP-016: el backend aún no implementa estos filtros en el listado.
+  for (const control of [elements.tipoContacto, elements.cotizaciones, elements.evento]) {
+    if (control?.closest('label')) control.closest('label').hidden = true;
   }
 
   bindEvents(

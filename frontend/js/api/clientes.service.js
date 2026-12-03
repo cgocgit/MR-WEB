@@ -1,3 +1,6 @@
+import { CLIENTES_API } from '../config.js';
+import { request } from './client.js';
+
 import {
   DEFAULT_PAGE_SIZE,
   ESTADOS_CLIENTE_PROSPECTO,
@@ -300,155 +303,34 @@ function matchesText(
  * @param {Object} pagina
  */
 export async function
-listClientesProspectos(
-  filtros = {},
-  pagina = {}
-) {
-  const search =
-    normalizeText(
-      filtros.busqueda
-    );
+listClientesProspectos(filtros = {}, pagina = {}) {
+  const params = new URLSearchParams();
+  const busqueda = String(filtros.busqueda || '').trim();
+  if (busqueda) params.set('q', busqueda);
+  if (filtros.estado) params.set('estado', filtros.estado);
+  params.set('activo', 'true');
+  // Frontend: página 1; Spring Data: página 0.
+  params.set('page', String(normalizePageNumber(pagina.pagina) - 1));
+  params.set('size', String(normalizePageSize(pagina.tamanio)));
+  params.set('sort', 'actualizadoEn,desc');
 
-  const estado =
-    normalizeText(
-      filtros.estado
-    );
-
-  const evento =
-    normalizeText(
-      filtros.evento
-    );
-
-  const tipoMedioContacto =
-    normalizeText(
-      filtros.tipoMedioContacto
-    );
-
-  const conCotizaciones =
-    normalizeBooleanFilter(
-      filtros.conCotizaciones
-    );
-
-  let registros =
-    mockState.registros.filter(
-      registro => {
-        if (
-          !matchesText(
-            registro,
-            search
-          )
-        ) {
-          return false;
-        }
-
-        if (
-          estado &&
-          registro.estado !== estado
-        ) {
-          return false;
-        }
-
-        if (
-          evento &&
-          !normalizeText(
-            registro.evento
-          )
-            .toLocaleLowerCase(
-              'es-MX'
-            )
-            .includes(
-              evento.toLocaleLowerCase(
-                'es-MX'
-              )
-            )
-        ) {
-          return false;
-        }
-
-        if (
-          tipoMedioContacto &&
-          !registro.contactos.some(
-            contacto =>
-              contacto
-                .tipoMedioContacto ===
-              tipoMedioContacto
-          )
-        ) {
-          return false;
-        }
-
-        if (
-          conCotizaciones !== null &&
-          hasCotizaciones(
-            registro.id
-          ) !== conCotizaciones
-        ) {
-          return false;
-        }
-
-        return true;
-      }
-    );
-
-  /*
-   * Orden estable provisional.
-   * La fecha más recientemente
-   * actualizada aparece primero.
-   */
-  registros =
-    registros.sort(
-      (a, b) =>
-        new Date(
-          b.fechaActualizacion
-        ) -
-        new Date(
-          a.fechaActualizacion
-        )
-    );
-
-  const currentPage =
-    normalizePageNumber(
-      pagina.pagina
-    );
-
-  const pageSize =
-    normalizePageSize(
-      pagina.tamanio
-    );
-
-  const totalRegistros =
-    registros.length;
-
-  const totalPaginas =
-    Math.max(
-      1,
-      Math.ceil(
-        totalRegistros /
-        pageSize
-      )
-    );
-
-  const start =
-    (currentPage - 1) *
-    pageSize;
-
-  const items =
-    registros.slice(
-      start,
-      start + pageSize
-    );
-
-  return clone({
-    items,
-
-    pagina: currentPage,
-
-    tamanio: pageSize,
-
-    totalRegistros,
-
-    totalPaginas
-  });
+  const data = await request(`${CLIENTES_API}/api/v1/clientes-prospectos?${params}`);
+  if (!data || !Array.isArray(data.content)) {
+    throw new Error('El microservicio Clientes devolvió una respuesta inesperada.');
+  }
+  return {
+    items: data.content.map(r => ({
+      ...r,
+      // El listado no expone contactos, eventos ni cotizaciones.
+      fechaActualizacion: r.actualizadoEn,
+      contactos: [],
+      evento: null
+    })),
+    pagina: data.page + 1,
+    tamanio: data.size,
+    totalRegistros: data.totalElements,
+    totalPaginas: Math.max(1, data.totalPages)
+  };
 }
 
 /**
@@ -456,9 +338,8 @@ listClientesProspectos(
  */
 export async function
 getClienteProspecto(id) {
-  return clone(
-    getRegistroOrThrow(id)
-  );
+  const numericId = normalizeId(id);
+  return request(`${CLIENTES_API}/api/v1/clientes-prospectos/${numericId}`);
 }
 
 /**
