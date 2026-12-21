@@ -1,3 +1,5 @@
 md/
 mesa-regia-backend/INICIAR_SERVICIOS_ETAPA_10.cmd
 mesa-regia-backend/DETENER_SERVICIOS_ETAPA_10.cmd
+mesa-regia-backend/CREDENCIALES_BD_MR.cmd
+mesa-regia-backend/INICIAR_SERVICIOS_ETAPA_10_USUARIOS_POR_BD.cmd

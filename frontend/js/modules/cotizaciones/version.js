@@ -2203,17 +2203,22 @@ async function consultarDisponibilidad() {
     renderDetalle();
     renderDisponibilidadGlobal();
 
-    showNotification(
+showNotification(
+  disponible
+    ? 'Disponibilidad consultada: Disponible.'
+    : 'Disponibilidad consultada: No disponible / Incompleto.',
+  {
+    type:
       disponible
-        ? 'Disponibilidad consultada: Disponible.'
-        : 'Disponibilidad consultada: No disponible / Incompleto.',
-      {
-        type:
-          disponible
-            ? 'success'
-            : 'info'
-      }
-    );
+        ? 'success'
+        : 'info',
+
+    timeout:
+      disponible
+        ? 3000
+        : 60000
+  }
+);
   } catch (error) {
     if (
       secuencia !==

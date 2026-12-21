@@ -1,4 +1,295 @@
-<section class="container">
-  <h1>Reportes</h1>
-  <div id="reportes" class="card mt-12">Placeholder para reportes básicos</div>
+<section
+  id="reportes-root"
+  class="container reportes-page"
+>
+  <header class="reportes-page-header">
+    <div>
+      <nav
+        class="reportes-breadcrumb"
+        aria-label="Navegación de Reportes"
+      >
+        <a href="#/dashboard">Inicio</a>
+        <span>/</span>
+        <span aria-current="page">Reportes</span>
+      </nav>
+
+      <h1>Reportes</h1>
+
+      <p class="reportes-page-description">
+        Consulta el estado preliminar de reportes operativos y comerciales.
+      </p>
+    </div>
+
+    <div class="reportes-page-actions">
+      <button
+        id="btnReportesActualizar"
+        type="button"
+        class="button button-secondary"
+      >
+        Actualizar
+      </button>
+    </div>
+  </header>
+
+
+  <!-- Advertencia de funcionalidad preliminar -->
+  <section
+    id="reportesAvisoPreliminar"
+    class="card mt-12"
+    aria-labelledby="reportesAvisoTitulo"
+    style="
+      border-left: 4px solid #b7791f;
+      padding: 16px;
+    "
+  >
+    <h2 id="reportesAvisoTitulo">
+      Módulo de reportes en estado preliminar
+    </h2>
+
+    <p>
+      La información presentada corresponde
+      a datos simulados de prueba.
+      La consulta de información real y la
+      generación de reportes definitivos
+      se encuentran pendientes de implementación.
+    </p>
+
+    <p>
+      La exportación a PDF y Excel
+      aún no está disponible.
+    </p>
+  </section>
+
+
+  <section class="card mt-12 reportes-card">
+    <div class="reportes-card-header">
+      <h2>Filtros de consulta</h2>
+    </div>
+
+    <form id="reportesFiltrosForm" class="reportes-form-grid" novalidate>
+      <div class="form-field">
+        <label for="reporteTipo">Tipo de reporte</label>
+        <select id="reporteTipo" name="tipo">
+          <option value="TODOS">Todos</option>
+          <option value="VENTAS">Ventas</option>
+          <option value="ORDENES">Órdenes</option>
+          <option value="PAGOS">Pagos</option>
+          <option value="LOGISTICA">Logística</option>
+          <option value="INVENTARIO">Inventario</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="reportePeriodo">Periodo</label>
+        <input id="reportePeriodo" name="periodo" type="month">
+      </div>
+
+      <div class="form-field">
+        <label for="reporteEstado">Estado</label>
+        <select id="reporteEstado" name="estado">
+          <option value="TODOS">Todos</option>
+          <option value="PRELIMINAR">Preliminar</option>
+          <option value="LISTO">Listo</option>
+          <option value="PENDIENTE">Pendiente</option>
+        </select>
+      </div>
+
+      <div class="reportes-form-actions">
+        <button id="btnReportesConsultar" type="submit" class="button">
+          Consultar
+        </button>
+
+        <button id="btnReportesLimpiar" type="button" class="button button-secondary">
+          Limpiar
+        </button>
+
+        <button id="btnReportesExportarPdf" type="button" class="button button-secondary">
+          Exportar PDF
+        </button>
+
+        <button id="btnReportesExportarExcel" type="button" class="button button-secondary">
+          Exportar Excel
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="reportes-indicadores mt-12" aria-label="Resumen preliminar">
+    <article class="card reportes-indicador">
+      <span class="reportes-indicador-label">Reportes</span>
+      <strong id="indicadorTotalReportes">0</strong>
+    </article>
+
+    <article class="card reportes-indicador">
+      <span class="reportes-indicador-label">Preliminares</span>
+      <strong id="indicadorPreliminares">0</strong>
+    </article>
+
+    <article class="card reportes-indicador">
+      <span class="reportes-indicador-label">Registros</span>
+      <strong id="indicadorRegistros">0</strong>
+    </article>
+
+    <article class="card reportes-indicador">
+      <span class="reportes-indicador-label">Monto total</span>
+      <strong id="indicadorMonto">$0.00</strong>
+    </article>
+  </section>
+
+  <section class="card mt-12 reportes-card">
+    <div class="reportes-card-header reportes-card-header--split">
+      <div>
+        <h2>Estado preliminar de reportes</h2>
+        <p id="reportesUltimaActualizacion" class="reportes-muted">
+          Última actualización: --
+        </p>
+      </div>
+
+      <span id="reportesEstadoGeneral" class="reportes-badge">
+        Sin consulta
+      </span>
+    </div>
+
+    <div id="reportesEstado" class="reportes-status" aria-live="polite">
+      Cargando información...
+    </div>
+
+    <div class="reportes-table-wrapper">
+      <table class="reportes-table">
+        <thead>
+          <tr>
+            <th>Clave</th>
+            <th>Reporte</th>
+            <th>Tipo</th>
+            <th>Periodo</th>
+            <th>Responsable</th>
+            <th>Estado</th>
+            <th>Registros</th>
+            <th>Monto</th>
+          </tr>
+        </thead>
+
+        <tbody id="reportesTablaBody">
+          <tr>
+            <td colspan="8">Sin información disponible.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </section>
+
+<style>
+  .reportes-page-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .reportes-breadcrumb {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .reportes-page-description,
+  .reportes-muted {
+    color: #555;
+  }
+
+  .reportes-card {
+    padding: 16px;
+  }
+
+  .reportes-card-header {
+    margin-bottom: 16px;
+  }
+
+  .reportes-card-header--split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .reportes-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: end;
+  }
+
+  .reportes-form-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+  }
+
+  .reportes-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+
+  .reportes-indicador {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .reportes-indicador-label {
+    font-size: 14px;
+    color: #666;
+  }
+
+  .reportes-indicador strong {
+    font-size: 24px;
+  }
+
+  .reportes-status {
+    margin-bottom: 12px;
+    color: #444;
+  }
+
+  .reportes-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f2f2f2;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .reportes-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .reportes-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .reportes-table th,
+  .reportes-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .reportes-table th {
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+</style>
+
+<script type="module">
+  import { init } from './js/modules/reportes/index.js';
+  init();
+</script>

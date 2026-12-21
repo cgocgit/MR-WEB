@@ -16,7 +16,7 @@ export async function init(containerId){
     root.innerHTML = '<div class="card">Acceso denegado</div>'; return;
   }
   const params = new URLSearchParams(location.hash.split('?')[1] || '');
-  const id = params.get('id');
+  const id = Number(params.get('id'));
   if(!id){ root.innerHTML = '<div class="card">Usuario no especificado</div>'; return }
   root.innerHTML = '<div class="card">Cargando detalle...</div>';
   const u = await getUsuario(id);

@@ -14,12 +14,13 @@ import {
  */
 const COTIZACIONES_INICIALES = [
   {
+    
     idCotizacion: 9101,
     ejercicio: 2026,
     consecutivo: 21,
     idClienteProspecto: 104,
     evento: 'Evento empresarial',
-    fechaEvento: '2026-09-20',
+    fechaEvento: '2027-09-20',
     horaEvento: '17:00',
     porcentajeConfirmacion: 50,
     estadoGeneral:
@@ -27,23 +28,19 @@ const COTIZACIONES_INICIALES = [
     idVersionElegida: 91012,
 
     confirmacionPago: {
-    confirmada: true,
-    referenciaPago:
-      'PAGO-COT-9101',
-    fechaConfirmacion:
-      '2026-09-02T16:50:00'
-  },
+      confirmada: false,
+      referenciaPago: null,
+      fechaConfirmacion: null
+    },
 
-  reservaInventario: {
-    confirmada: true,
-    idReserva: 7901,
-    referenciaReserva:
-      'RES-COT-9101',
-    fechaConfirmacion:
-      '2026-09-02T16:51:00'
-  },
+    reservaInventario: {
+      confirmada: false,
+      idReserva: null,
+      referenciaReserva: null,
+      fechaConfirmacion: null
+    },
 
-  fechaConfirmacion: null,
+    fechaConfirmacion: null,
 
     responsable: {
       idUsuario: 5001,
